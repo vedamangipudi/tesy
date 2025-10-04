@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📚 School Timetable Generator</title>
+
+  <style>
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#f0f4f8;display:flex;justify-content:center;padding:20px;}
+    .wrap{width:100%;max-width:1200px;}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;}
+    h1{margin:0;font-size:22px;color:#111;}
+    .small{font-size:13px;color:#555;}
+    .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px;}
+    select, button{padding:8px 12px;border-radius:8px;border:1px solid #d1d5db;background:#fff;transition:all 0.25s;}
+    select:hover, button:hover{border-color:#4f46e5;box-shadow:0 0 8px rgba(79,70,229,0.2);}
+    button{cursor:pointer;background:#4f46e5;color:#fff;font-weight:600;border:none;}
+    button:hover{background:#4338ca;}
+    .links a{color:#4f46e5;text-decoration:none;font-weight:600;margin-left:12px;transition:all 0.25s;}
+    .links a:hover{color:#4338ca;text-decoration:underline;}
+
+    .upload-box{background:#fff;padding:32px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.1);text-align:center;max-width:480px;width:100%;}
+    input,button,select{width:100%;margin-top:12px;}
+    label{display:block;margin-top:12px;font-weight:600;color:#333;text-align:left;}
+    .error{background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;margin-top:10px;}
+  </style>
+</head>
+
+<body>
+  <div class="upload-box">
+    <h1>📚 School Timetable Generator</h1>
+    <p class="small">Upload your CSV files and instantly build a smart timetable!</p>
+
+    {% if message %}
+      <div class="error">{{ message }}</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+      <label>Teachers CSV:</label>
+      <input type="file" name="teachers_csv" accept=".csv" required>
+
+      <label>Classes CSV:</label>
+      <input type="file" name="classes_csv" accept=".csv" required>
+
+      <label>Number of periods per day:</label>
+      <input type="number" name="periods" min="1" max="10" value="6" required>
+
+      <button type="submit">Generate Timetable</button>
+    </form>
+  </div>
+</body>
+</html>
